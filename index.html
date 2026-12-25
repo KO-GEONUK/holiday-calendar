@@ -227,6 +227,10 @@ if(location.hostname==='ko-geonuk.github.io'&&location.search!=='?old')location.
   .mbox label.ck{display:flex;gap:7px;align-items:center;margin-top:8px;font-size:.82rem;cursor:pointer}
   .mbox label.ck input{width:17px;height:17px;flex:none;padding:0}
   .mbox .wide{width:100%;margin-top:8px}.mbox [hidden]{display:none}
+  .mbox textarea{width:100%;height:130px;resize:vertical;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);outline:none}
+  .mbox textarea:focus{border-color:var(--ink)}.mbox button:disabled{opacity:.45;cursor:default}
+  #fbModal{z-index:60}#fbModal .mbox{max-width:420px}#fbModal .hp{position:absolute;left:-9999px}
+  .fbh{font-size:.76rem;color:var(--muted);line-height:1.5;margin-top:6px}#fbMsg{font-size:.84rem;font-weight:700;margin-top:8px;min-height:1.4em}
   #setGps{margin:0 0 8px}#setGpsMsg{margin:0 0 8px}#setGpsMsg:empty{display:none}.mbox label.ck:has(#setAuto){margin:0 0 9px}
   .hint a{color:inherit}
   .install{margin:12px 4px 0;font-size:.82rem;color:var(--muted);line-height:1.7}
@@ -357,9 +361,20 @@ if(location.hostname==='ko-geonuk.github.io'&&location.search!=='?old')location.
     <div class="f"><b data-t="sPay"></b>
       <select id="setPay"></select>
       <label class="ck"><input type="checkbox" id="setEarly"><span data-t="early"></span></label></div>
+    <div class="f"><b data-t="fbQ"></b><button type="button" class="wide" id="fbOpen" data-t="fbT" style="margin-top:0"></button></div>
     </div></div>
     <div class="safe" data-t="safe"></div>
     <div class="mbtns"><span></span><button type="button" id="setCancel" data-t="cancel"></button><button type="button" class="pri" id="setSave" data-t="save"></button></div>
+  </div>
+</div>
+<div class="modal" id="fbModal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <div class="mtitle" id="fbTitle" data-t="fbT"></div>
+    <textarea id="fbText" maxlength="1000" data-ph="fbPh"></textarea>
+    <input class="hp" id="fbWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="fbh" data-t="fbH"></div>
+    <div id="fbMsg" role="status"></div>
+    <div class="mbtns"><span></span><button type="button" id="fbCancel" data-t="close"></button><button type="button" class="pri" id="fbSend" data-t="send"></button></div>
   </div>
 </div>
 <div class="fx" id="fx" aria-hidden="true"></div>
@@ -408,6 +423,7 @@ ko:{app:'한일 달력',wd:['일','월','화','수','목','금','토'],kr:'한�
   setT:'⚙️ 설정',sLive:'🗺️ 달력에 표시할 지역',gu0:'구 (선택)',sLiveH:'날짜 칸에도 이곳의 날씨가 나와요. 여행 중에는 여행지로 바꿔 보세요.',gps:'📍 현재 위치로 맞추기',auto:'앱을 열 때마다 현재 위치로 자동 변경',
   otherT:n=>`🌤️ 함께 볼 ${n} 날씨`,otherH:'달력 맨 위에 표시 지역 날씨와 나란히 나와요.',sBase:'🗓️ 공휴일 기준',baseKr:'한국 공휴일',baseJp:'일본 공휴일',
   sBday:'🎂 생일 (선택)',sBdayH:'넣으면 생일에 축하 효과가 나와요.',sPay:'💰 월급날 (선택)',none:'없음',eom:'말일 (28~31일 자동)',early:'쉬는 날이면 그 전 평일로',bm0:'월',bd0:'일',
+  fbQ:'🙋 불편한 점이 있나요?',fbT:'💬 피드백 보내기',fbPh:'불편한 점이나 바라는 점을 편하게 적어 주세요.',fbH:'적은 내용과 언어, 화면 크기만 개발자에게 전달돼요. 이름은 필요 없고, 답장이 필요할 때만 연락처를 적어 주세요.',close:'닫기',send:'보내기',fbIng:'보내는 중…',fbOk:'✅ 보냈어요. 고맙습니다!',fbNg:'⚠️ 보내지 못했어요. 잠시 뒤에 다시 시도해 주세요.',
   safe:'🔒 <b>개인정보를 모으지 않아요.</b> 지역은 날씨, 생일은 축하 효과, 월급날은 달력 표시에만 쓰고 이 기기에만 저장돼요. 날씨를 받을 때만 대략적인 위치(좌표)를 날씨 서비스(Open-Meteo)에 보내요.',
   gWait:'위치를 확인하고 있어요…',gOk:n=>`${n} 근처로 맞췄어요. 저장을 눌러 주세요.`,gNo:'위치를 가져오지 못했어요. 위치 권한을 확인하거나 목록에서 골라 주세요.',gFar:'한국이나 일본이 아닌 곳 같아요. 목록에서 골라 주세요.',
   replay:'눌러서 다시 보기',fx:{x:d=>d>=24?'🎄 메리 크리스마스!':`🎄 크리스마스까지 D-${25-d}`,ye:'✨ 올해도 수고 많았어요!',ny:'🎍 새해 복 많이 받으세요!',seol:'🧧 설날이에요! 새해 복 많이 받으세요',chu:'🌕 풍성한 한가위 보내세요!',b:'🎂 생일 축하해요!',sak:'🌸 벚꽃 시즌이에요'}},
@@ -420,6 +436,7 @@ ja:{app:'日韓カレンダー',wd:['日','月','火','水','木','金','土'],k
   setT:'⚙️ 設定',sLive:'🗺️ カレンダーに表示する地域',gu0:'区（任意）',sLiveH:'日付のマスにも、ここの天気が出ます。旅行中は旅行先に変えてみてください。',gps:'📍 現在地に合わせる',auto:'開くたびに現在地へ自動で変更',
   otherT:n=>`🌤️ いっしょに見る${n}の天気`,otherH:'カレンダーの一番上に、表示する地域の天気と並んで出ます。',sBase:'🗓️ 祝日の基準',baseKr:'韓国の祝日',baseJp:'日本の祝日',
   sBday:'🎂 誕生日（任意）',sBdayH:'入れると、誕生日にお祝いの演出が出ます。',sPay:'💰 給料日（任意）',none:'なし',eom:'月末（28〜31日を自動で）',early:'休みの日なら、その前の平日に',bm0:'月',bd0:'日',
+  fbQ:'🙋 ご不便な点はありますか？',fbT:'💬 ご意見を送る',fbPh:'ご不便な点やご要望をお気軽にお書きください。',fbH:'書いた内容と言語、画面サイズだけを開発者に送ります。お名前は不要です。返信が必要なときだけ連絡先をお書きください。',close:'閉じる',send:'送信',fbIng:'送信中…',fbOk:'✅ 送信しました。ありがとうございます！',fbNg:'⚠️ 送信できませんでした。しばらくしてからもう一度お試しください。',
   safe:'🔒 <b>個人情報は集めません。</b>地域は天気、誕生日はお祝いの演出、給料日はカレンダーの表示にだけ使い、この端末にだけ保存されます。天気を受け取るときだけ、おおよその位置（座標）を天気サービス（Open-Meteo）に送ります。',
   gWait:'現在地を確認しています…',gOk:n=>`${n}付近に合わせました。保存を押してください。`,gNo:'現在地を取得できませんでした。位置情報の許可を確認するか、一覧から選んでください。',gFar:'韓国・日本以外の場所のようです。一覧から選んでください。',
   replay:'押すともう一度見られます',fx:{x:d=>d>=24?'🎄 メリークリスマス！':`🎄 クリスマスまであと${25-d}日`,ye:'✨ 今年もおつかれさまでした！',ny:'🎍 あけましておめでとうございます！',seol:'🧧 ソルラル（旧正月）です！',chu:'🌕 よい秋夕（チュソク）を！',b:'🎂 お誕生日おめでとう！',sak:'🌸 桜の季節です'}}};
@@ -791,7 +808,22 @@ function readSet(){const bd=+$('setBd').value;
 function openSet(){
   dr=JSON.parse(JSON.stringify(set));fillSet();setModal.hidden=false;setModal.querySelector('.sg').scrollTop=0;try{history.pushState({set:1},'');setPushed=true;}catch(e){}}
 function closeSet(fromBack){setModal.hidden=true;if(setPushed){setPushed=false;if(!fromBack)history.back();}}
-window.addEventListener('popstate',()=>{if(!setModal.hidden)closeSet(true);});
+window.addEventListener('popstate',()=>{if(fbSkip){fbSkip=false;return;}if(!fbModal.hidden){closeFb(true);return;}if(!setModal.hidden)closeSet(true);});
+// 피드백: 설정 창 위에 열리고, 닫으면 설정 창으로 돌아감
+const fbModal=$('fbModal'),fbText=$('fbText');let fbPushed=false,fbSkip=false,fbBusy=false;
+const fbState=()=>{$('fbSend').disabled=fbBusy||!fbText.value.trim();};
+$('fbOpen').onclick=()=>{$('fbMsg').textContent='';fbState();fbModal.hidden=false;try{history.pushState({fb:1},'');fbPushed=true;}catch(e){}setTimeout(()=>fbText.focus(),30);};
+function closeFb(fromBack){fbModal.hidden=true;if(fbPushed){fbPushed=false;if(!fromBack){fbSkip=true;history.back();}}}
+fbText.oninput=()=>{$('fbMsg').textContent='';fbState();};
+$('fbCancel').onclick=()=>closeFb();
+fbModal.addEventListener('click',e=>{if(e.target===fbModal&&!fbText.value.trim())closeFb();}); // 쓰던 글이 있으면 바깥을 눌러도 닫지 않음
+fbModal.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing)closeFb();e.stopPropagation();});
+$('fbSend').onclick=async()=>{
+  if(fbBusy||!fbText.value.trim())return;
+  fbBusy=true;fbState();$('fbMsg').textContent=t().fbIng;let ok=false;
+  try{ok=(await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:fbText.value.trim(),website:$('fbWeb').value,lang:li()?'ja':'ko',size:innerWidth+'x'+innerHeight})})).status===204;}catch(e){}
+  if(ok)fbText.value='';
+  fbBusy=false;fbState();$('fbMsg').textContent=ok?t().fbOk:t().fbNg;};
 $('setbtn').onclick=openSet;$('setCancel').onclick=()=>closeSet();
 setModal.addEventListener('click',e=>{if(e.target===setModal)closeSet();});
 setModal.addEventListener('keydown',e=>{if(e.key==='Escape')closeSet();e.stopPropagation();});
