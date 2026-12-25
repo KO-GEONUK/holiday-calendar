@@ -1,7 +1,7 @@
 {
   "name": "한일 달력",
   "short_name": "한일 달력",
-  "description": "한국 거주 · 일본 휴일 기준 달력",
+  "description": "한국과 일본의 공휴일 달력 / 韓国と日本の祝日カレンダー",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

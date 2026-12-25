@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>한일 달력</title>
 <meta name="theme-color" content="#eef0f4">
+<meta name="description" content="한국과 일본의 공휴일·날씨·환율을 한눈에 보는 무료 달력 / 韓国と日本の祝日・天気・為替がひと目でわかる無料カレンダー">
+<meta property="og:title" content="한일 달력 / 日韓カレンダー">
+<meta property="og:description" content="한국과 일본의 공휴일·날씨·환율을 한눈에 / 韓国と日本の祝日・天気・為替をひと目で">
+<meta property="og:image" content="https://ko-geonuk.github.io/holiday-calendar/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -35,7 +39,7 @@
     cursor:pointer;font-size:1.05rem;color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;transition:background .15s}
   .modebtn:hover{background:var(--bg)}
   .sub{color:var(--muted);font-size:.85rem;margin-top:4px}
-  /* 날씨: 서울 신정동 · 도쿄 */
+  /* 날씨: 내 지역 · 도쿄 */
   .weather{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;min-height:32px}
   .weather .wx{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);
     border-radius:999px;padding:4px 12px 4px 10px;font-size:.84rem;font-weight:700;color:var(--ink);white-space:nowrap}
@@ -59,10 +63,6 @@
   @keyframes slidePrev{from{opacity:.3;transform:translateX(-24px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){.grid.slide-next,.grid.slide-prev{animation:none}}
   .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .yearseg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
-  .yearseg button{border:none;background:transparent;font:inherit;font-weight:700;color:var(--muted);
-    padding:6px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
-  .yearseg button.on{background:var(--ink);color:#fff}
   .nav{display:flex;align-items:center;gap:6px;margin-left:auto;background:var(--surface);
     border:1px solid var(--line);border-radius:999px;padding:3px;position:relative}
   .nav button{width:34px;height:34px;border:none;background:transparent;border-radius:50%;font-size:1.1rem;
@@ -78,6 +78,8 @@
   .mpicker{position:absolute;top:46px;left:50%;transform:translateX(-50%);z-index:30;background:var(--surface);
     border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);
     gap:6px;box-shadow:0 10px 28px rgba(0,0,0,.14);width:210px}
+  .ynav{margin-left:0}.ynav .mlabel{min-width:88px}
+  .ypicker{max-height:min(300px,60vh);overflow-y:auto}
   .mpicker[hidden]{display:none}
   .mpicker button{width:auto;height:auto;border:1px solid var(--line);background:var(--surface);font:inherit;
     font-weight:700;font-size:.85rem;padding:9px 0;border-radius:8px;cursor:pointer;color:var(--ink)}
@@ -148,6 +150,7 @@
   .ytotal .yr{color:var(--muted);font-weight:700;font-size:.85rem}
   .ytotal b.jp{color:var(--jp)}.ytotal b.vac{color:var(--vac)}
   .summary{margin:10px 2px 6px;font-size:.9rem;font-weight:700}
+  .ytotal b.kr,.summary b.kr{color:var(--kr-ink)}
   .summary b.jp{color:var(--jp)}.summary b.vac{color:var(--vac)}
   .list{list-style:none;display:flex;flex-direction:column;gap:1px;background:var(--surface);
     border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -207,6 +210,24 @@
     border-radius:999px;padding:8px 16px;cursor:pointer}
   .mbox button.pri{background:var(--ink);color:var(--surface);border-color:var(--ink)}
   .mbox button.del{color:#e03b3b}
+  /* 설정 창 */
+  #setModal .mbox{max-width:680px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column}
+  #setModal .sg{overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}
+  #setModal .mtitle{margin-bottom:0}
+  @media(max-width:640px){#setModal .sg{grid-template-columns:1fr}}
+  .mbox .f{margin-top:14px}.mbox .f>b{display:block;font-size:.86rem;margin-bottom:6px}
+  .mbox .row{display:flex;gap:8px}.mbox .row>*{flex:1;min-width:0}.mbox .row+.row{margin-top:8px}
+  .mbox select{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  .mbox .f small,.mbox .safe{display:block;margin-top:6px;font-size:.76rem;color:var(--muted);line-height:1.5}
+  .mbox .safe{margin-top:14px;padding:9px 11px;background:var(--bg);border-radius:10px}
+  .mbox label.ck{display:flex;gap:7px;align-items:center;margin-top:8px;font-size:.82rem;cursor:pointer}
+  .mbox label.ck input{width:17px;height:17px;flex:none;padding:0}
+  .mbox .wide{width:100%;margin-top:8px}.mbox [hidden]{display:none}
+  #setGps{margin:0 0 8px}#setGpsMsg{margin:0 0 8px}#setGpsMsg:empty{display:none}.mbox label.ck:has(#setAuto){margin:0 0 9px}
+  .hint a{color:inherit}
+  .install{margin:12px 4px 0;font-size:.82rem;color:var(--muted);line-height:1.7}
+  .install summary{cursor:pointer;font-weight:700;color:var(--ink)}
+  .install button{font:inherit;font-weight:700;margin-top:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
   /* 명절 효과: 화면 위로 이모지가 천천히 떨어짐 */
   .fx{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
   .fx i{position:absolute;top:-40px;font-style:normal;opacity:.85;animation:fall linear infinite}
@@ -224,14 +245,14 @@
     .cell .fc{top:4px;right:3px;font-size:.7rem}.cell .fc b{display:none}
     .cell .pay .t,.cell .memo .t{display:none}
     .cell .memo{background:none;padding:0}
-    .nav{margin-left:0;width:100%;justify-content:space-between}.nav .mlabel{flex:1}.todaybtn{margin-left:auto}
+    .nav{margin-left:0;flex:1}.nav .mlabel{flex:1;min-width:0;padding:7px 8px;white-space:nowrap}.todaybtn{padding:11px 12px}
+    .ypicker{left:0;transform:none}
   }
   /* 다크 모드 */
   body.dark{--bg:#13151a;--surface:#1d2027;--ink:#e7e9ef;--muted:#9198a6;--line:#2c313b;
     --jp:#ff6d6d;--jp-soft:#3b2222;--jp-edge:#583131;--vac:#ff3b3b;--vac-soft:#611c1c;--vac-edge:#9c3232;
     --kr:#e6b040;--kr-soft:#3a3218;--kr-edge:#574a26;--kr-ink:#e8c66a;
     --sun:#ec8f8f;--sat:#8fb0ec;--today:#e7e9ef}
-  body.dark .yearseg button.on{color:#13151a}
   body.dark .mpicker button.on{color:#13151a}
   body.dark .cell.jp .n{color:#ff8a8a}
   body.dark .cell.kr .n{color:#e8c46a}
@@ -258,37 +279,39 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="title">한일 달력 <small>한국 거주 · 일본 휴일 기준</small></div>
+    <div class="title"><span data-t="app"></span> <small id="subt"></small></div>
     <div class="topright">
       <div class="clock" id="clock"></div>
+      <button class="modebtn" id="setbtn" aria-label="설정" title="설정">⚙️</button>
       <button class="modebtn" id="modebtn" aria-label="모드 전환">🌙</button>
     </div>
   </div>
   <div class="weather" id="weather"></div>
   <div class="fxbanner" id="fxbanner" hidden></div>
   <div class="bar">
-    <div class="yearseg" id="yearseg">
-      <button data-y="2026">2026</button><button data-y="2027">2027</button><button data-y="2028">2028</button><button data-y="2029">2029</button>
+    <div class="nav ynav">
+      <div class="mlabel" id="ylabel" role="button" tabindex="0"></div>
+      <div class="mpicker ypicker" id="ypicker" hidden></div>
     </div>
-    <div class="nav">
+    <div class="nav mnav">
       <button id="prev" aria-label="이전 달">‹</button>
-      <div class="mlabel" id="mlabel"></div>
+      <div class="mlabel" id="mlabel" role="button" tabindex="0"></div>
       <button id="next" aria-label="다음 달">›</button>
       <div class="mpicker" id="mpicker" hidden></div>
     </div>
-    <button class="todaybtn" id="today">오늘로 이동</button>
+    <button class="todaybtn" id="today" data-t="today"></button>
   </div>
   <div class="legend">
-    <span><i class="chip jp"></i>일본 공휴일 · 휴무</span>
-    <span><i class="chip vac"></i>내 휴가</span>
-    <span><i class="chip kr"></i>한국 공휴일 · 참고</span>
-    <span><i class="chip both"></i>양국 공휴일</span>
-    <span><i class="chip td"></i>오늘</span>
+    <span><i class="chip jp"></i><span id="lgJp"></span></span>
+    <span><i class="chip vac"></i><span data-t="myVac"></span></span>
+    <span><i class="chip kr"></i><span id="lgKr"></span></span>
+    <span><i class="chip both"></i><span data-t="both"></span></span>
+    <span><i class="chip td"></i><span data-t="tday"></span></span>
   </div>
   <div class="calwrap">
     <button class="side prev" id="sideprev" aria-label="이전 달">‹</button>
     <div class="cal" id="cal">
-      <div class="dow"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+      <div class="dow" id="dow"></div>
       <div class="grid" id="grid"></div>
     </div>
     <button class="side next" id="sidenext" aria-label="다음 달">›</button>
@@ -297,60 +320,129 @@
   <div class="summary" id="summary"></div>
   <ul class="list" id="list"></ul>
   <p class="note" id="note"></p>
-  <p class="hint">날짜 누르기: 휴가 표시 · 길게 누르기(PC는 우클릭): 한 줄 메모<br>💰 월급날은 매달 25일 (주말·일본 공휴일이면 그 전 평일)</p>
+  <p class="hint"><span data-t="hint"></span><br><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>
+  <details class="install" id="install"><summary data-t="insT"></summary><div data-t="insB"></div><button type="button" id="insBtn" data-t="insBtn" hidden></button></details>
 </div>
 <div class="modal" id="memoModal" hidden>
   <div class="mbox" role="dialog" aria-modal="true">
     <div class="mtitle" id="memoTitle"></div>
-    <input id="memoInput" maxlength="40" placeholder="한 줄 메모 (예: 친구 약속 7시)" autocomplete="off">
-    <div class="mbtns"><button class="del" id="memoDel">삭제</button><span></span>
-      <button id="memoCancel">취소</button><button class="pri" id="memoSave">저장</button></div>
+    <input id="memoInput" maxlength="40" data-ph="memoPh" autocomplete="off">
+    <div class="mbtns"><button class="del" id="memoDel" data-t="del"></button><span></span>
+      <button id="memoCancel" data-t="cancel"></button><button class="pri" id="memoSave" data-t="save"></button></div>
+  </div>
+</div>
+<div class="modal" id="setModal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="mtitle" id="setTitle" data-t="setT"></div>
+    <div class="sg"><div>
+    <div class="f"><b>🌐 언어 / 言語</b><select id="setLang" aria-label="언어 / 言語"><option value="ko">한국어</option><option value="ja">日本語</option></select></div>
+    <div class="f"><b data-t="sLive"></b>
+      <button type="button" class="wide" id="setGps" data-t="gps"></button>
+      <small id="setGpsMsg" role="status"></small>
+      <label class="ck"><input type="checkbox" id="setAuto"><span data-t="auto"></span></label>
+      <div class="row"><select id="setLive"><option value="kr" data-t="kr"></option><option value="jp" data-t="jp"></option></select><select id="setCity"></select></div>
+      <select id="setGu" class="wide"></select>
+      <small data-t="sLiveH"></small>
+      </div>
+    <div class="f"><b id="otherT"></b><select id="setOther"></select><small data-t="otherH"></small></div>
+    </div><div>
+    <div class="f"><b data-t="sBase"></b><select id="setBase"><option value="kr" data-t="baseKr"></option><option value="jp" data-t="baseJp"></option></select></div>
+    <div class="f"><b data-t="sBday"></b>
+      <div class="row"><select id="setBm"></select><select id="setBd"></select></div>
+      <small data-t="sBdayH"></small></div>
+    <div class="f"><b data-t="sPay"></b>
+      <select id="setPay"></select>
+      <label class="ck"><input type="checkbox" id="setEarly"><span data-t="early"></span></label></div>
+    </div></div>
+    <div class="safe" data-t="safe"></div>
+    <div class="mbtns"><span></span><button type="button" id="setCancel" data-t="cancel"></button><button type="button" class="pri" id="setSave" data-t="save"></button></div>
   </div>
 </div>
 <div class="fx" id="fx" aria-hidden="true"></div>
 <script>
-const JP = {
-  '2026-10-12':'スポーツの日 · 스포츠의 날','2026-11-03':'文化の日 · 문화의 날','2026-11-23':'勤労感謝の日 · 근로감사의 날',
-  '2027-01-01':'元日 · 신정','2027-01-11':'成人の日 · 성인의 날','2027-02-11':'建国記念の日 · 건국기념일',
-  '2027-02-23':'天皇誕生日 · 천황탄생일','2027-03-21':'春分の日 · 춘분','2027-03-22':'振替休日 · 대체휴일',
-  '2027-04-29':'昭和の日 · 쇼와의 날','2027-05-03':'憲法記念日 · 헌법기념일','2027-05-04':'みどりの日 · 녹색의 날',
-  '2027-05-05':'こどもの日 · 어린이날','2027-07-19':'海の日 · 바다의 날','2027-08-11':'山の日 · 산의 날',
-  '2027-09-20':'敬老の日 · 경로의 날','2027-09-23':'秋分の日 · 추분','2027-10-11':'スポーツの日 · 스포츠의 날',
-  '2027-11-03':'文化の日 · 문화의 날','2027-11-23':'勤労感謝の日 · 근로감사의 날',
-  '2028-01-01':'元日 · 신정','2028-01-10':'成人の日 · 성인의 날','2028-02-11':'建国記念の日 · 건국기념일',
-  '2028-02-23':'天皇誕生日 · 천황탄생일','2028-03-20':'春分の日 · 춘분','2028-04-29':'昭和の日 · 쇼와의 날',
-  '2028-05-03':'憲法記念日 · 헌법기념일','2028-05-04':'みどりの日 · 녹색의 날','2028-05-05':'こどもの日 · 어린이날',
-  '2028-07-17':'海の日 · 바다의 날','2028-08-11':'山の日 · 산의 날','2028-09-18':'敬老の日 · 경로의 날',
-  '2028-09-22':'秋分の日 · 추분','2028-10-09':'スポーツの日 · 스포츠의 날','2028-11-03':'文化の日 · 문화의 날',
-  '2028-11-23':'勤労感謝の日 · 근로감사의 날',
-  '2029-01-01':'元日 · 신정','2029-01-08':'成人の日 · 성인의 날','2029-02-11':'建国記念の日 · 건국기념일',
-  '2029-02-12':'振替休日 · 대체휴일','2029-02-23':'天皇誕生日 · 천황탄생일','2029-03-20':'春分の日 · 춘분',
-  '2029-04-29':'昭和の日 · 쇼와의 날','2029-04-30':'振替休日 · 대체휴일','2029-05-03':'憲法記念日 · 헌법기념일',
-  '2029-05-04':'みどりの日 · 녹색의 날','2029-05-05':'こどもの日 · 어린이날','2029-07-16':'海の日 · 바다의 날',
-  '2029-08-11':'山の日 · 산의 날','2029-09-17':'敬老の日 · 경로의 날','2029-09-23':'秋分の日 · 추분',
-  '2029-09-24':'振替休日 · 대체휴일','2029-10-08':'スポーツの日 · 스포츠의 날','2029-11-03':'文化の日 · 문화의 날',
-  '2029-11-23':'勤労感謝の日 · 근로감사의 날'
-};
-const KR = {
-  '2026-10-03':'개천절','2026-10-05':'대체공휴일(개천절)','2026-10-09':'한글날','2026-12-25':'크리스마스',
-  '2027-01-01':'신정','2027-02-06':'설날 연휴','2027-02-07':'설날','2027-02-08':'설날 연휴',
-  '2027-02-09':'대체공휴일(설날)','2027-03-01':'삼일절','2027-05-05':'어린이날','2027-05-13':'부처님오신날',
-  '2027-06-06':'현충일','2027-07-17':'제헌절','2027-08-15':'광복절','2027-08-16':'대체공휴일(광복절)',
-  '2027-10-03':'개천절','2027-10-04':'대체공휴일(개천절)','2027-10-09':'한글날','2027-10-11':'대체공휴일(한글날)',
-  '2027-12-25':'크리스마스','2027-12-27':'대체공휴일(크리스마스)',
-  '2028-01-01':'신정','2028-01-26':'설날 연휴','2028-01-27':'설날','2028-01-28':'설날 연휴',
-  '2028-03-01':'삼일절','2028-05-02':'부처님오신날','2028-05-05':'어린이날','2028-06-06':'현충일',
-  '2028-07-17':'제헌절','2028-08-15':'광복절','2028-10-02':'추석 연휴','2028-10-03':'추석·개천절',
-  '2028-10-04':'추석 연휴','2028-10-05':'대체공휴일(개천절)','2028-10-09':'한글날','2028-12-25':'크리스마스',
-  '2029-01-01':'신정','2029-02-12':'설날 연휴','2029-02-13':'설날','2029-02-14':'설날 연휴',
-  '2029-03-01':'삼일절','2029-05-05':'어린이날','2029-05-07':'대체공휴일(어린이날)','2029-05-20':'부처님오신날',
-  '2029-05-21':'대체공휴일(부처님오신날)','2029-06-06':'현충일','2029-07-17':'제헌절','2029-08-15':'광복절',
-  '2029-09-21':'추석 연휴','2029-09-22':'추석','2029-09-23':'추석 연휴','2029-09-24':'대체공휴일(추석)',
-  '2029-10-03':'개천절','2029-10-09':'한글날','2029-12-25':'크리스마스'
-};
-const WD=['일','월','화','수','목','금','토'];
+// 공휴일은 2026~2050년을 규칙으로 계산함. 음력 명절만 날짜 표를 씀: 해마다 설날·부처님오신날·추석(각 MMDD)
+const LUNAR='021705240925 020705130915 012705021003 021305200922 020305090912 012305281001 021105160919 013105060908 021905250927 020805150916 012805031004 021505220924 020405110913 012404301002 021205180921 020105070910 012205260928 021005160917 013005051005 021705240925 020605130915 012605021004 021405200922 020205090911 012305280930'.split(' ');
+const JP={},KR={};
+(()=>{
+  const D=(y,m,d)=>new Date(y,m-1,d),K=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`,add=(x,n)=>new Date(x.getFullYear(),x.getMonth(),x.getDate()+n);
+  const START='2026-10-01',keep=(to,h)=>Object.keys(h).filter(k=>k>=START).sort().forEach(k=>{to[k]=h[k];});
+  for(let y=2026;y<=2050;y++){
+    // 일본: 고정일 + 월요일로 옮긴 날 + 춘분·추분(천문 계산식)
+    const j={},n=y-1980,eq=c=>Math.floor(c+.242194*n)-Math.floor(n/4),mon=(m,k)=>1+(8-D(y,m,1).getDay())%7+(k-1)*7;
+    [[1,1,'元日 · 신정'],[1,mon(1,2),'成人の日 · 성인의 날'],[2,11,'建国記念の日 · 건국기념일'],[2,23,'天皇誕生日 · 천황탄생일'],[3,eq(20.8431),'春分の日 · 춘분'],[4,29,'昭和の日 · 쇼와의 날'],[5,3,'憲法記念日 · 헌법기념일'],[5,4,'みどりの日 · 녹색의 날'],[5,5,'こどもの日 · 어린이날'],
+     [7,mon(7,3),'海の日 · 바다의 날'],[8,11,'山の日 · 산의 날'],[9,mon(9,3),'敬老の日 · 경로의 날'],[9,eq(23.2488),'秋分の日 · 추분'],[10,mon(10,2),'スポーツの日 · 스포츠의 날'],[11,3,'文化の日 · 문화의 날'],[11,23,'勤労感謝の日 · 근로감사의 날']].forEach(([m,d,t])=>{j[K(D(y,m,d))]=t;});
+    const base=Object.keys(j);
+    base.forEach(k=>{let x=D(...k.split('-').map(Number));if(!j[K(add(x,1))]&&j[K(add(x,2))]&&add(x,1).getDay()!==0)j[K(add(x,1))]='国民の休日 · 국민의 휴일';});
+    base.forEach(k=>{let x=D(...k.split('-').map(Number));if(x.getDay()!==0)return;do x=add(x,1);while(j[K(x)]);j[K(x)]='振替休日 · 대체휴일';});
+    keep(JP,j);
+    // 한국: 겹치는 날은 이름을 합치고, 대체공휴일은 다음의 첫 평일로
+    const h={},subs=[],lu=LUNAR[y-2026].match(/\d{4}/g).map(v=>D(y,+v.slice(0,2),+v.slice(2))),holi=[];
+    [[lu[0],'설날'],[lu[2],'추석']].forEach(([c,t])=>{const ds=[-1,0,1].map(i=>add(c,i));ds.forEach((x,i)=>{h[K(x)]=i===1?t:t+' 연휴';});holi.push(...ds.map(K));
+      if(ds.some(x=>x.getDay()===0))subs.push([ds[2],t]);});
+    // [월일, 이름, 대체공휴일 여부]
+    [[D(y,1,1),'신정',0],[D(y,3,1),'삼일절',1],[D(y,5,1),'노동절',1],[D(y,5,5),'어린이날',1],[lu[1],'부처님오신날',1],[D(y,6,6),'현충일',0],[D(y,7,17),'제헌절',1],[D(y,8,15),'광복절',1],[D(y,10,3),'개천절',1],[D(y,10,9),'한글날',1],[D(y,12,25),'크리스마스',1]].forEach(([x,t,sub])=>{
+      const k=K(x),dup=h[k];h[k]=dup?dup+'·'+t:t;
+      if(sub&&(dup||x.getDay()%6===0)){const run=holi.indexOf(k);subs.push([run>=0?D(...holi[run-run%3+2].split('-').map(Number)):x,t]);}});
+    if(y===2028)h['2028-04-12']='국회의원 선거일';
+    subs.sort((p,q)=>p[0]-q[0]).forEach(([x,t])=>{do x=add(x,1);while(h[K(x)]||x.getDay()%6===0);h[K(x)]=`대체공휴일(${t})`;});
+    keep(KR,h);
+  }
+})();
+const $=id=>document.getElementById(id);
+const T={
+ko:{app:'한일 달력',wd:['일','월','화','수','목','금','토'],kr:'한국',jp:'일본',sub:(l,b)=>`${l} 표시 · ${b} 휴일 기준`,today:'오늘로 이동',myVac:'내 휴가',both:'양국 공휴일',tday:'오늘',
+  hol:n=>n+' 공휴일',off:'휴무',ref:'참고',vac:'휴가',bday:'생일',myB:'내 생일 🎂',pay:'월급',payday:'💰 월급날',moved:d=>` (${d}일이 쉬는 날이라 앞당김)`,monthly:'매달',memo:'메모',day:'일',mon:m=>m+'월',yr:y=>y+'년',
+  year:(y,part)=>`${y}년 ${part?'10~12월':'전체'}`,thisM:'이번 달 휴무',empty:'이번 달은 표시된 날이 없습니다.',future:'※ 아직 공식 발표 전인 해예요. 지금 규칙으로 계산한 날짜라 바뀔 수 있고, 선거일이나 임시공휴일은 빠질 수 있어요.',rain:'비',hi:'최고',lo:'최저',at:'기준',won:'원',yen:'100엔',yen1:'1엔',pm:'미세먼지',pm2:'초미세먼지',aq:['좋음','보통','나쁨','매우 나쁨'],
+  wx:['맑음','구름 조금','흐림','안개','이슬비','비','눈','소나기','뇌우'],memoT:(m,d,w)=>`📝 ${m}월 ${d}일 (${w}) 메모`,memoPh:'한 줄 메모 (예: 친구 약속 7시)',del:'삭제',cancel:'취소',save:'저장',prev:'이전 달',next:'다음 달',mode:'밝게 / 어둡게',
+  hint:'날짜 클릭: 휴가 표시 · 우클릭(모바일은 길게 누르기): 한 줄 메모<br>⚙️ 설정: 언어 · 표시 지역 · 공휴일 기준 · 생일 · 월급날',
+  insT:'📱 앱처럼 설치하는 방법',insB:'<b>아이폰</b>: Safari로 열기 → 공유 버튼 → 「홈 화면에 추가」<br><b>안드로이드</b>: Chrome·삼성 인터넷·웨일 등으로 열기 → 메뉴 → 「홈 화면에 추가」 또는 「앱 설치」<br><b>PC</b>: Chrome·Edge·웨일 등으로 열기 → 주소창 오른쪽이나 메뉴의 「설치」<br>설치 버튼이 안 보이면 즐겨찾기에 넣고 그대로 써도 똑같아요.',insBtn:'바로 설치하기',
+  setT:'⚙️ 설정',sLive:'🗺️ 달력에 표시할 지역',gu0:'구 (선택)',sLiveH:'날짜 칸에도 이곳의 날씨가 나와요. 여행 중에는 여행지로 바꿔 보세요.',gps:'📍 현재 위치로 맞추기',auto:'앱을 열 때마다 현재 위치로 자동 변경',
+  otherT:n=>`🌤️ 함께 볼 ${n} 날씨`,otherH:'달력 맨 위에 표시 지역 날씨와 나란히 나와요.',sBase:'🗓️ 공휴일 기준',baseKr:'한국 공휴일',baseJp:'일본 공휴일',
+  sBday:'🎂 생일 (선택)',sBdayH:'넣으면 생일에 축하 효과가 나와요.',sPay:'💰 월급날 (선택)',none:'없음',eom:'말일 (28~31일 자동)',early:'쉬는 날이면 그 전 평일로',bm0:'월',bd0:'일',
+  safe:'🔒 <b>개인정보를 모으지 않아요.</b> 지역은 날씨, 생일은 축하 효과, 월급날은 달력 표시에만 쓰고 이 기기에만 저장돼요. 날씨를 받을 때만 대략적인 위치(좌표)를 날씨 서비스(Open-Meteo)에 보내요.',
+  gWait:'위치를 확인하고 있어요…',gOk:n=>`${n} 근처로 맞췄어요. 저장을 눌러 주세요.`,gNo:'위치를 가져오지 못했어요. 위치 권한을 확인하거나 목록에서 골라 주세요.',gFar:'한국이나 일본이 아닌 곳 같아요. 목록에서 골라 주세요.',
+  replay:'눌러서 다시 보기',fx:{x:d=>d>=24?'🎄 메리 크리스마스!':`🎄 크리스마스까지 D-${25-d}`,ye:'✨ 올해도 수고 많았어요!',ny:'🎍 새해 복 많이 받으세요!',seol:'🧧 설날이에요! 새해 복 많이 받으세요',chu:'🌕 풍성한 한가위 보내세요!',b:'🎂 생일 축하해요!',sak:'🌸 벚꽃 시즌이에요'}},
+ja:{app:'日韓カレンダー',wd:['日','月','火','水','木','金','土'],kr:'韓国',jp:'日本',sub:(l,b)=>`${l}を表示 · ${b}の祝日が基準`,today:'今日へ',myVac:'自分の休暇',both:'両国の祝日',tday:'今日',
+  hol:n=>n+'の祝日',off:'休み',ref:'参考',vac:'休暇',bday:'誕生日',myB:'自分の誕生日 🎂',pay:'給料',payday:'💰 給料日',moved:d=>`（${d}日が休みのため前倒し）`,monthly:'毎月',memo:'メモ',day:'日',mon:m=>m+'月',yr:y=>y+'年',
+  year:(y,part)=>`${y}年 ${part?'10〜12月':'全体'}`,thisM:'今月の休み',empty:'今月は表示する日がありません。',future:'※ まだ正式に発表されていない年です。今の決まりで計算した日付のため、変わることがあります。選挙日や臨時の祝日は入っていないことがあります。',rain:'雨',hi:'最高',lo:'最低',at:'時点',won:'ウォン',yen:'100円',yen1:'1円',pm:'PM10',pm2:'PM2.5',aq:['良い','普通','悪い','非常に悪い'],
+  wx:['晴れ','晴れ時々くもり','くもり','霧','霧雨','雨','雪','にわか雨','雷雨'],memoT:(m,d,w)=>`📝 ${m}月${d}日（${w}）のメモ`,memoPh:'ひとことメモ（例：友だちと7時）',del:'削除',cancel:'キャンセル',save:'保存',prev:'前の月',next:'次の月',mode:'明るい / 暗い',
+  hint:'日付をクリック：休暇の印 · 右クリック（スマホは長押し）：ひとことメモ<br>⚙️ 設定：言語 · 表示する地域 · 祝日の基準 · 誕生日 · 給料日',
+  insT:'📱 アプリのように使う方法',insB:'<b>iPhone</b>：Safariで開く → 共有ボタン →「ホーム画面に追加」<br><b>Android</b>：Chrome・Samsung Internetなどで開く → メニュー →「ホーム画面に追加」または「アプリをインストール」<br><b>PC</b>：Chrome・Edgeなどで開く → アドレスバー右側かメニューの「インストール」<br>ボタンが見つからないときは、ブックマークに入れてそのまま使っても同じです。',insBtn:'今すぐインストール',
+  setT:'⚙️ 設定',sLive:'🗺️ カレンダーに表示する地域',gu0:'区（任意）',sLiveH:'日付のマスにも、ここの天気が出ます。旅行中は旅行先に変えてみてください。',gps:'📍 現在地に合わせる',auto:'開くたびに現在地へ自動で変更',
+  otherT:n=>`🌤️ いっしょに見る${n}の天気`,otherH:'カレンダーの一番上に、表示する地域の天気と並んで出ます。',sBase:'🗓️ 祝日の基準',baseKr:'韓国の祝日',baseJp:'日本の祝日',
+  sBday:'🎂 誕生日（任意）',sBdayH:'入れると、誕生日にお祝いの演出が出ます。',sPay:'💰 給料日（任意）',none:'なし',eom:'月末（28〜31日を自動で）',early:'休みの日なら、その前の平日に',bm0:'月',bd0:'日',
+  safe:'🔒 <b>個人情報は集めません。</b>地域は天気、誕生日はお祝いの演出、給料日はカレンダーの表示にだけ使い、この端末にだけ保存されます。天気を受け取るときだけ、おおよその位置（座標）を天気サービス（Open-Meteo）に送ります。',
+  gWait:'現在地を確認しています…',gOk:n=>`${n}付近に合わせました。保存を押してください。`,gNo:'現在地を取得できませんでした。位置情報の許可を確認するか、一覧から選んでください。',gFar:'韓国・日本以外の場所のようです。一覧から選んでください。',
+  replay:'押すともう一度見られます',fx:{x:d=>d>=24?'🎄 メリークリスマス！':`🎄 クリスマスまであと${25-d}日`,ye:'✨ 今年もおつかれさまでした！',ny:'🎍 あけましておめでとうございます！',seol:'🧧 ソルラル（旧正月）です！',chu:'🌕 よい秋夕（チュソク）を！',b:'🎂 お誕生日おめでとう！',sak:'🌸 桜の季節です'}}};
+// 韓国の祝日の日本語名
+const KRJA={'개천절':'開天節','한글날':'ハングルの日','크리스마스':'クリスマス','신정':'元日','설날 연휴':'ソルラル連休','설날':'ソルラル（旧正月）','삼일절':'三一節','어린이날':'こどもの日','부처님오신날':'釈迦誕生日','현충일':'顕忠日','제헌절':'制憲節','노동절':'労働節（メーデー）','국회의원 선거일':'国会議員選挙日','광복절':'光復節','추석 연휴':'秋夕連休','추석':'秋夕（チュソク）'};
+// 지역: [한국어, 일본어, 위도, 경도]. gus는 구를 고를 수 있는 도시
+const REG={kr:{tz:'Asia/Seoul',cities:[['서울','ソウル',37.567,126.978],['부산','釜山',35.18,129.075],['대구','大邱',35.871,128.602],['인천','仁川',37.456,126.705],['광주','光州',35.16,126.852],['대전','大田',36.351,127.385],['울산','蔚山',35.539,129.311],['세종','世宗',36.48,127.289],['수원','水原',37.263,127.029],['춘천','春川',37.881,127.73],['강릉','江陵',37.752,128.876],['청주','清州',36.642,127.489],['천안','天安',36.815,127.114],['전주','全州',35.824,127.148],['목포','木浦',34.812,126.392],['여수','麗水',34.76,127.662],['포항','浦項',36.019,129.343],['창원','昌原',35.228,128.681],['제주','済州',33.5,126.531]],
+  gus:{'서울':[['강남구','江南区',37.518,127.047],['강동구','江東区',37.53,127.124],['강북구','江北区',37.64,127.025],['강서구','江西区',37.551,126.85],['관악구','冠岳区',37.478,126.952],['광진구','広津区',37.538,127.082],['구로구','九老区',37.495,126.888],['금천구','衿川区',37.457,126.895],['노원구','蘆原区',37.654,127.056],['도봉구','道峰区',37.669,127.047],['동대문구','東大門区',37.574,127.04],['동작구','銅雀区',37.512,126.94],['마포구','麻浦区',37.566,126.902],['서대문구','西大門区',37.579,126.937],['서초구','瑞草区',37.484,127.033],['성동구','城東区',37.563,127.037],['성북구','城北区',37.589,127.017],['송파구','松坡区',37.514,127.106],['양천구','陽川区',37.517,126.866],['영등포구','永登浦区',37.526,126.896],['용산구','龍山区',37.532,126.99],['은평구','恩平区',37.603,126.929],['종로구','鍾路区',37.573,126.979],['중구','中区',37.564,126.998],['중랑구','中浪区',37.606,127.093]]}},
+ jp:{tz:'Asia/Tokyo',cities:[['도쿄','東京',35.69,139.69],['요코하마','横浜',35.444,139.638],['사이타마','さいたま',35.861,139.646],['지바','千葉',35.607,140.106],['오사카','大阪',34.694,135.502],['교토','京都',35.012,135.768],['고베','神戸',34.69,135.196],['나고야','名古屋',35.181,136.907],['시즈오카','静岡',34.976,138.383],['가나자와','金沢',36.561,136.656],['니가타','新潟',37.916,139.036],['센다이','仙台',38.268,140.869],['삿포로','札幌',43.062,141.354],['오카야마','岡山',34.655,133.919],['히로시마','広島',34.385,132.455],['마쓰야마','松山',33.839,132.766],['후쿠오카','福岡',33.59,130.402],['기타큐슈','北九州',33.883,130.875],['나가사키','長崎',32.75,129.878],['구마모토','熊本',32.803,130.708],['가고시마','鹿児島',31.597,130.557],['오키나와(나하)','沖縄（那覇）',26.212,127.681]],
+  gus:{'도쿄':[['지요다구','千代田区',35.694,139.754],['주오구','中央区',35.671,139.772],['미나토구','港区',35.658,139.752],['신주쿠구','新宿区',35.694,139.703],['분쿄구','文京区',35.708,139.752],['다이토구','台東区',35.713,139.78],['스미다구','墨田区',35.711,139.802],['고토구','江東区',35.673,139.817],['시나가와구','品川区',35.609,139.73],['메구로구','目黒区',35.641,139.698],['오타구','大田区',35.561,139.716],['세타가야구','世田谷区',35.646,139.653],['시부야구','渋谷区',35.664,139.698],['나카노구','中野区',35.707,139.664],['스기나미구','杉並区',35.7,139.636],['도시마구','豊島区',35.726,139.717],['기타구','北区',35.753,139.734],['아라카와구','荒川区',35.736,139.783],['이타바시구','板橋区',35.751,139.709],['네리마구','練馬区',35.736,139.652],['아다치구','足立区',35.775,139.804],['가쓰시카구','葛飾区',35.743,139.847],['에도가와구','江戸川区',35.707,139.868]]}}};
+const oth=c=>c==='kr'?'jp':'kr';
+// 설정: 이 기기에만 저장. live=사는 나라, base=쉬는 날 기준 나라, kr·jp=나라별 지역(pos는 현재 위치를 썼을 때만), bm·bd·pay는 0이면 표시 안 함
+const navJa=(navigator.language||'').startsWith('ja');
+let set={lang:navJa?'ja':'ko',live:navJa?'jp':'kr',base:navJa?'jp':'kr',auto:false,bm:0,bd:0,pay:0,early:true,
+  kr:{city:'서울',gu:'',pos:null},jp:{city:'도쿄',gu:'',pos:null},...(cached('cal_set2')||{})};
+const t=()=>T[set.lang],li=()=>set.lang==='ja'?1:0;
+function cityOf(c,o=set){return REG[c].cities.find(x=>x[0]===o[c].city)||REG[c].cities[0];}
+function guOf(c,o=set){return (REG[c].gus[o[c].city]||[]).find(g=>g[0]===o[c].gu||g[1]===o[c].gu);}
+function placeName(c){const g=guOf(c);return (g||cityOf(c))[li()];}
+const krName=k=>{if(!li())return KR[k];const m=KR[k].match(/^대체공휴일\((.*)\)$/);const ja=n=>n.split('·').map(z=>KRJA[z]||z).join('・');return m?`振替休日（${ja(m[1])}）`:ja(KR[k]);};
+const jpName=k=>{const [a,b]=JP[k].split(' · ');return li()?a:b||a;};
+function applyLang(){
+  const x=t();document.documentElement.lang=set.lang;document.title=x.app;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=x[e.dataset.t];});
+  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=x[e.dataset.ph];e.setAttribute('aria-label',x[e.dataset.ph]);});
+  $('dow').innerHTML=x.wd.map(w=>`<div>${w}</div>`).join('');
+  $('subt').textContent=x.sub(x[set.live],x[set.base]);
+  $('lgJp').textContent=x.hol(x.jp)+' · '+(set.base==='jp'?x.off:x.ref);$('lgKr').textContent=x.hol(x.kr)+' · '+(set.base==='kr'?x.off:x.ref);
+  [['prev','prev'],['sideprev','prev'],['next','next'],['sidenext','next'],['modebtn','mode']].forEach(([i,k])=>$(i).setAttribute('aria-label',x[k]));
+  $('setbtn').title=x.setT.slice(3);$('setbtn').setAttribute('aria-label',x.setT.slice(3));}
 let now=new Date();
-const Y0=2026,Y1=2029;
+const Y0=2026,Y1=2050;
 const MIN_Y=2026,MIN_M=9; // 2026년 10월부터 시작
 const beforeStart=(y,m)=>y<MIN_Y||(y===MIN_Y&&m<MIN_M);
 let cy=(now.getFullYear()>=Y0&&now.getFullYear()<=Y1)?now.getFullYear():Y0;
@@ -359,15 +451,22 @@ if(beforeStart(cy,cm)){cy=MIN_Y;cm=MIN_M;}
 let vac=new Set();
 const pad=n=>String(n).padStart(2,'0');
 const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
-const isBday=(m,d)=>m===7&&d===6;
+const isBday=(m,d)=>set.bm===m+1&&set.bd===d;
 let suppressClickUntil=0;
 let memo={};   // { 'YYYY-MM-DD': '한 줄 메모' }
 let fc={};     // 날씨 예보 { 'YYYY-MM-DD': {code,max,min,pop} }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// 월급날: 매달 25일, 주말·일본 공휴일이면 그 전 평일
-function payDay(y,m){let d=25;
-  while(true){const w=new Date(y,m,d).getDay();if(w===0||w===6||JP[key(y,m,d)])d--;else return d;}}
+// 월급날: 쉬는 날이면 그 전 평일. 1일이 쉬는 날이면 지난달 말로 가므로 다음 달 몫도 함께 봄
+function payDays(y,m){
+  if(!set.pay)return [];
+  const off=set.base==='jp'?JP:KR,out=[];
+  for(const mm of [m,m+1]){
+    const dt=new Date(y,mm,Math.min(set.pay,new Date(y,mm+1,0).getDate())),orig=dt.getDate();
+    if(set.early)while(dt.getDay()%6===0||off[key(dt.getFullYear(),dt.getMonth(),dt.getDate())])dt.setDate(dt.getDate()-1);
+    if(dt.getFullYear()===y&&dt.getMonth()===m)out.push({d:dt.getDate(),orig});}
+  return out;}
 // 명절·기념일 이모지 (칸 숫자 옆에 붙음)
+const WD=()=>t().wd;
 function festEmoji(k,m,d){
   if(m===11&&(d===24||d===25))return '🎄';if(m===0&&d===1)return '🎍';if(m===9&&d===31)return '🎃';
   const kr=KR[k]||'';if(kr.includes('설날'))return '🧧';if(kr.includes('추석'))return '🌕';return '';}
@@ -400,14 +499,14 @@ async function loadState(){
 }
 async function saveMemo(){await store.set('cal_memo',JSON.stringify(memo));}
 function render(){
-  document.querySelectorAll('#yearseg button').forEach(b=>b.classList.toggle('on',+b.dataset.y===cy));
-  document.getElementById('mlabel').innerHTML=`${cy}년 ${cm+1}월 <span style="opacity:.4;font-size:.8em">▾</span>`;
+  $('ylabel').innerHTML=`${t().yr(cy)} <span style="opacity:.4;font-size:.8em">▾</span>`;
+  document.getElementById('mlabel').innerHTML=`${t().mon(cm+1)} <span style="opacity:.4;font-size:.8em">▾</span>`;
   const grid=document.getElementById('grid');grid.innerHTML='';
   const first=new Date(cy,cm,1).getDay(), days=new Date(cy,cm+1,0).getDate();
   const prevLast=new Date(cy,cm,0).getDate();
   for(let i=first-1;i>=0;i--){grid.appendChild(outCell(new Date(cy,cm-1,prevLast-i)));}
   const tKey=key(now.getFullYear(),now.getMonth(),now.getDate());
-  const pd=payDay(cy,cm);
+  const pds=payDays(cy,cm);
   for(let d=1;d<=days;d++){
     const k=key(cy,cm,d),dow=new Date(cy,cm,d).getDay();
     const isJP=!!JP[k],isKR=!!KR[k],isVac=vac.has(k),bday=isBday(cm,d);
@@ -417,13 +516,13 @@ function render(){
     cell.className=cls;
     const fe=festEmoji(k,cm,d),f=fc[k];
     let html=`<span class="n">${d}${fe?`<i class="fe">${fe}</i>`:''}</span>`;
-    if(isVac)html+=`<span class="hname vac">휴가</span>`;
-    if(isJP&&!isVac)html+=`<span class="hname jp">${JP[k].split(' · ')[1]||JP[k]}</span>`;
-    if(isKR)html+=`<span class="hname kr">${KR[k]}</span>`;
-    if(bday)html+=`<span class="bday"><span class="e">🎂</span> <span class="t">생일</span></span>`;
-    if(d===pd)html+=`<span class="pay">💰<span class="t"> 월급</span></span>`;
+    if(isVac)html+=`<span class="hname vac">${t().vac}</span>`;
+    if(isJP&&!isVac)html+=`<span class="hname jp">${jpName(k)}</span>`;
+    if(isKR)html+=`<span class="hname kr">${krName(k)}</span>`;
+    if(bday)html+=`<span class="bday"><span class="e">🎂</span> <span class="t">${t().bday}</span></span>`;
+    if(pds.some(p=>p.d===d))html+=`<span class="pay">💰<span class="t"> ${t().pay}</span></span>`;
     if(memo[k])html+=`<span class="memo">📝<span class="t"> ${esc(memo[k])}</span></span><span class="memotip">${esc(memo[k])}</span>`;
-    if(f)html+=`<span class="fc" title="${FC_PLACE} ${wxText(f.code)} · ${f.max}°/${f.min}°${f.pop!=null?` · 비 ${f.pop}%`:''}">${wxIcon(f.code,true)}<b>${f.max}°</b></span>`;
+    if(f)html+=`<span class="fc" title="${esc(placeName(set.live))} ${wxText(f.code)} · ${f.max}°/${f.min}°${f.pop!=null?` · ${t().rain} ${f.pop}%`:''}">${wxIcon(f.code,true)}<b>${f.max}°</b></span>`;
     else if(k===tKey&&!bday)html+=`<span class="todaydot"></span>`;
     cell.innerHTML=html;
     cell.addEventListener('click',()=>{if(vac.has(k))vac.delete(k);else vac.add(k);saveVac();render();});
@@ -441,42 +540,43 @@ function render(){
   // 휴가(순번) → 일본 공휴일 → 한국 공휴일 → 생일
   const vacRows=[],jpRows=[],krRows=[],bdayRows=[];
   for(let d=1;d<=days;d++){
-    const k=key(cy,cm,d),dow=WD[new Date(cy,cm,d).getDay()];
+    const k=key(cy,cm,d),dow=WD()[new Date(cy,cm,d).getDay()];
     if(vac.has(k))vacRows.push({d,dow});
-    if(JP[k])jpRows.push({d,dow,type:'jp',nm:JP[k]});
-    if(KR[k])krRows.push({d,dow,type:'kr',nm:KR[k]});
-    if(isBday(cm,d))bdayRows.push({d,dow,type:'bday',nm:'내 생일 🎂'});
+    if(JP[k])jpRows.push({d,dow,type:'jp',nm:li()?jpName(k):JP[k]});
+    if(KR[k])krRows.push({d,dow,type:'kr',nm:krName(k)});
+    if(isBday(cm,d))bdayRows.push({d,dow,type:'bday',nm:t().myB});
   }
   const mp=`${cy}-${pad(cm+1)}`;
-  const offJP=Object.keys(JP).filter(k=>k.startsWith(mp)).length;
-  const yJP=Object.keys(JP).filter(k=>k.startsWith(cy+'-')).length;
+  const H=set.base==='jp'?JP:KR,x=t(); // 쉬는 날 기준 나라의 공휴일
+  const offN=Object.keys(H).filter(k=>k.startsWith(mp)).length;
+  const yN=Object.keys(H).filter(k=>k.startsWith(cy+'-')).length;
   const yVac=[...vac].filter(k=>k.startsWith(cy+'-')).length;
   document.getElementById('ytotal').innerHTML=
-    `<span class="yr">${cy}년 ${cy===MIN_Y?'10~12월':'전체'}</span> 휴무 <b class="jp">${yJP}일</b> · 휴가 <b class="vac">${yVac}일</b>`;
+    `<span class="yr">${x.year(cy,cy===MIN_Y)}</span> ${x.off} <b class="${set.base}">${yN}${x.day}</b> · ${x.vac} <b class="vac">${yVac}${x.day}</b>`;
   document.getElementById('summary').innerHTML=
-    `이번 달 휴무 <b class="jp">${offJP}일</b> <span style="color:var(--muted);font-weight:600">(일본 공휴일)</span>`+
-    (vacRows.length?` · 휴가 <b class="vac">${vacRows.length}일</b>`:'');
+    `${x.thisM} <b class="${set.base}">${offN}${x.day}</b> <span style="color:var(--muted);font-weight:600">(${x.hol(x[set.base])})</span>`+
+    (vacRows.length?` · ${x.vac} <b class="vac">${vacRows.length}${x.day}</b>`:'');
   const list=document.getElementById('list');
   const hrow=it=>`<li><span class="seqgap"></span>
-      <span class="date">${it.d}일<span class="wd">${it.dow}</span></span>
-      <span class="tag ${it.type}">${{jp:'휴무·일본',kr:'참고·한국',bday:'생일',pay:'월급',memo:'메모'}[it.type]}</span>
+      <span class="date">${it.d}${x.day}<span class="wd">${it.dow}</span></span>
+      <span class="tag ${it.type}">${it.type==='jp'||it.type==='kr'?(it.type===set.base?x.off:x.ref)+'·'+x[it.type]:x[it.type]}</span>
       <span class="nm">${it.nm}</span></li>`;
   let html='';
-  if(vacRows.length){html+=`<li class="divider">내 휴가</li>`;
+  if(vacRows.length){html+=`<li class="divider">${x.myVac}</li>`;
     vacRows.forEach((it,i)=>{html+=`
       <li class="vacrow"><span class="seq">${i+1}</span>
-        <span class="date">${it.d}일<span class="wd">${it.dow}</span></span>
-        <span class="tag vac">휴가</span><span class="nm">내 휴가</span></li>`;});}
-  if(jpRows.length){html+=`<li class="divider">일본 공휴일 · 휴무</li>`;jpRows.forEach(it=>html+=hrow(it));}
-  if(krRows.length){html+=`<li class="divider">한국 공휴일 · 참고</li>`;krRows.forEach(it=>html+=hrow(it));}
+        <span class="date">${it.d}${x.day}<span class="wd">${it.dow}</span></span>
+        <span class="tag vac">${x.vac}</span><span class="nm">${x.myVac}</span></li>`;});}
+  [set.base,oth(set.base)].forEach(c=>{const rows=c==='jp'?jpRows:krRows;
+    if(rows.length){html+=`<li class="divider">${x.hol(x[c])} · ${c===set.base?x.off:x.ref}</li>`;rows.forEach(it=>html+=hrow(it));}});
   if(bdayRows.length){bdayRows.forEach(it=>html+=hrow(it));}
-  html+=`<li class="divider">매달</li>`+hrow({d:pd,dow:WD[new Date(cy,cm,pd).getDay()],type:'pay',nm:'💰 월급날'+(pd!==25?' (25일이 쉬는 날이라 앞당김)':'')});
+  if(pds.length){html+=`<li class="divider">${x.monthly}</li>`;pds.forEach(p=>html+=hrow({d:p.d,dow:WD()[new Date(cy,cm,p.d).getDay()],type:'pay',nm:x.payday+(p.d!==p.orig?x.moved(p.orig):'')}));}
   const memoRows=[];
-  for(let d=1;d<=days;d++){const k=key(cy,cm,d);if(memo[k])memoRows.push({d,dow:WD[new Date(cy,cm,d).getDay()],type:'memo',nm:esc(memo[k])});}
-  if(memoRows.length){html+=`<li class="divider">메모</li>`;memoRows.forEach(it=>html+=hrow(it));}
-  list.innerHTML=html||`<li class="empty">이번 달은 표시된 날이 없습니다.</li>`;
+  for(let d=1;d<=days;d++){const k=key(cy,cm,d);if(memo[k])memoRows.push({d,dow:WD()[new Date(cy,cm,d).getDay()],type:'memo',nm:esc(memo[k])});}
+  if(memoRows.length){html+=`<li class="divider">${x.memo}</li>`;memoRows.forEach(it=>html+=hrow(it));}
+  list.innerHTML=html||`<li class="empty">${x.empty}</li>`;
   const note=document.getElementById('note');
-  note.innerHTML='';
+  note.textContent=cy>now.getFullYear()+1?t().future:''; // 공식 발표 전인 해
   // 처음 달·마지막 달에서는 양옆 버튼을 흐리게
   document.getElementById('sideprev').disabled=(cy===MIN_Y&&cm===MIN_M);
   document.getElementById('sidenext').disabled=(cy===Y1&&cm===11);
@@ -511,10 +611,11 @@ document.addEventListener('keydown',e=>{
 const mlabel=document.getElementById('mlabel'), mpicker=document.getElementById('mpicker');
 mlabel.onclick=(e)=>{
   e.stopPropagation();
+  ypicker.hidden=true;
   if(!mpicker.hidden){mpicker.hidden=true;return;}
   mpicker.innerHTML='';
   for(let m=0;m<12;m++){
-    const btn=document.createElement('button');btn.textContent=(m+1)+'월';
+    const btn=document.createElement('button');btn.textContent=t().mon(m+1);
     if(m===cm)btn.classList.add('on');
     if(beforeStart(cy,m)){btn.disabled=true;btn.style.opacity='.3';btn.style.cursor='default';}
     btn.onclick=(ev)=>{ev.stopPropagation();cm=m;mpicker.hidden=true;render();};
@@ -522,58 +623,60 @@ mlabel.onclick=(e)=>{
   }
   mpicker.hidden=false;
 };
-document.addEventListener('click',()=>{mpicker.hidden=true;});
+const ylabel=$('ylabel'),ypicker=$('ypicker');
+ylabel.onclick=e=>{e.stopPropagation();mpicker.hidden=true;if(!ypicker.hidden){ypicker.hidden=true;return;}
+  ypicker.innerHTML=Array.from({length:Y1-Y0+1},(_,i)=>`<button data-y="${Y0+i}"${Y0+i===cy?' class="on"':''}>${Y0+i}</button>`).join('');
+  ypicker.hidden=false;const on=ypicker.querySelector('.on');ypicker.scrollTop=on.offsetTop-ypicker.clientHeight/2+on.offsetHeight/2;}; // 고른 해가 보이게
+ypicker.onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;cy=+b.dataset.y;if(beforeStart(cy,cm))cm=MIN_M;ypicker.hidden=true;render();};
+[mlabel,ylabel].forEach(l=>l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();l.click();}});
+document.addEventListener('click',()=>{mpicker.hidden=true;ypicker.hidden=true;});
 document.getElementById('today').onclick=()=>{
   const y=now.getFullYear();
   if(y>=Y0&&y<=Y1){cy=y;cm=now.getMonth();render();}};
-document.querySelectorAll('#yearseg button').forEach(b=>b.onclick=()=>{cy=+b.dataset.y;if(beforeStart(cy,cm))cm=MIN_M;render();});
+applyLang();
 const clock=document.getElementById('clock');
 function tick(){
   const d=new Date();
-  const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);
-  const dt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',weekday:'short'}).format(d);
-  clock.innerHTML=`<span class="cd">${dt}</span>${t}`;
+  const tm=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);
+  const dt=new Intl.DateTimeFormat(li()?'ja-JP':'ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',weekday:'short'}).format(d);
+  clock.innerHTML=`<span class="cd">${dt}</span>${tm}`;
   // 앱 창을 켜 둔 채 날짜가 바뀌면 '오늘' 표시를 다시 그림
   if(d.toDateString()!==now.toDateString()){now=d;render();if(typeof loadWx==='function')loadWx(true);}
 }
 tick();setInterval(tick,1000);
 // ── 날씨 · 미세먼지 · 칸 안의 예보 (Open-Meteo, 키 불필요). 30분마다 갱신, 실패하면 마지막 값
-const PLACES=[{id:'kr',name:'신정동',lat:37.519,lon:126.857,tz:'Asia/Seoul'},
-              {id:'jp',name:'도쿄',lat:35.69,lon:139.69,tz:'Asia/Tokyo'}];
-// 칸 안의 예보는 지금 사는 곳 기준: 한국 복귀(2027-01-01) 전까지는 도쿄, 그 뒤로는 신정동
-var RETURN_DATE='2027-01-01';
-var FC_ID=key(now.getFullYear(),now.getMonth(),now.getDate())<RETURN_DATE?'jp':'kr';
-var FC_PLACE=FC_ID==='jp'?'도쿄':'신정동';
+// 표시 지역을 먼저, 상대 나라의 도시를 다음에
+const places=()=>[set.live,oth(set.live)].map(c=>{const [lat,lon]=set[c].pos||(guOf(c)||cityOf(c)).slice(2);return {id:c,lat,lon,tz:REG[c].tz};});
+const placeKey=()=>places().map(p=>[p.id,p.lat,p.lon].join()).join('/');
 function wxIcon(c,day){
   if(c===0)return day?'☀️':'🌙';if(c<=2)return day?'🌤️':'☁️';if(c===3)return '☁️';
   if(c===45||c===48)return '🌫️';if(c>=51&&c<=67)return '🌧️';if(c>=71&&c<=77)return '🌨️';
   if(c>=80&&c<=82)return '🌦️';if(c>=85&&c<=86)return '🌨️';if(c>=95)return '⛈️';return '🌡️';}
-function wxText(c){
-  if(c===0)return '맑음';if(c<=2)return '구름 조금';if(c===3)return '흐림';if(c===45||c===48)return '안개';
-  if(c>=51&&c<=57)return '이슬비';if(c>=61&&c<=67)return '비';if(c>=71&&c<=77)return '눈';
-  if(c>=80&&c<=82)return '소나기';if(c>=85&&c<=86)return '눈';if(c>=95)return '뇌우';return '';}
+function wxText(c){const w=t().wx;
+  if(c===0)return w[0];if(c<=2)return w[1];if(c===3)return w[2];if(c===45||c===48)return w[3];if(c>=51&&c<=57)return w[4];
+  if(c>=61&&c<=67)return w[5];if(c>=71&&c<=77||c===85||c===86)return w[6];if(c>=80&&c<=82)return w[7];if(c>=95)return w[8];return '';}
 // 미세먼지 등급 (한국 환경부 기준, PM10·PM2.5 중 나쁜 쪽)
 function aqGrade(pm10,pm25){
   const g10=pm10<=30?0:pm10<=80?1:pm10<=150?2:3, g25=pm25<=15?0:pm25<=35?1:pm25<=75?2:3;
-  return [{t:'좋음',e:'😊',c:'good'},{t:'보통',e:'🙂',c:'ok'},{t:'나쁨',e:'😷',c:'bad'},{t:'매우 나쁨',e:'🤢',c:'worse'}][Math.max(g10,g25)];}
+  return [{t:t().aq[0],e:'😊',c:'good'},{t:t().aq[1],e:'🙂',c:'ok'},{t:t().aq[2],e:'😷',c:'bad'},{t:t().aq[3],e:'🤢',c:'worse'}][Math.max(g10,g25)];}
 let wxData=null,fxRate=null;
 function drawTop(){
-  const el=document.getElementById('weather');let html='';
+  const el=document.getElementById('weather'),x=t();let html='';
   if(wxData)html+=wxData.places.map(w=>{
-    let s=`<span class="wx" title="${w.name} · ${wxText(w.code)} · 최고 ${w.max}° / 최저 ${w.min}°">`+
-      `<span class="ic">${wxIcon(w.code,w.day)}</span><span class="pl">${w.name}</span><span class="tp">${w.temp}°</span>`;
+    let s=`<span class="wx" title="${esc(placeName(w.id))} · ${wxText(w.code)} · ${x.hi} ${w.max}° / ${x.lo} ${w.min}°">`+
+      `<span class="ic">${wxIcon(w.code,w.day)}</span><span class="pl">${esc(placeName(w.id))}</span><span class="tp">${w.temp}°</span>`;
     if(w.aq){const g=aqGrade(w.aq.pm10,w.aq.pm25);
-      s+=`<span class="sep"></span><span class="aq ${g.c}" title="미세먼지 ${Math.round(w.aq.pm10)} · 초미세먼지 ${Math.round(w.aq.pm25)} ㎍/㎥"><span class="e">${g.e}</span> ${g.t}</span>`;}
+      s+=`<span class="sep"></span><span class="aq ${g.c}" title="${x.pm} ${Math.round(w.aq.pm10)} · ${x.pm2} ${Math.round(w.aq.pm25)} ㎍/㎥"><span class="e">${g.e}</span> ${g.t}</span>`;}
     return s+'</span>';}).join('');
   if(fxRate){const diff=fxRate.prev!=null?Math.round((fxRate.v-fxRate.prev)*10)/10:0;
-    html+=`<span class="wx" title="${fxRate.date} 기준 · 1엔 = ${(fxRate.v/100).toFixed(2)}원"><span class="ic">💴</span>`+
-      `<span class="pl">100엔</span><span class="tp">${Math.round(fxRate.v).toLocaleString()}원</span>`+
+    html+=`<span class="wx" title="${fxRate.date} ${x.at} · ${x.yen1} = ${(fxRate.v/100).toFixed(2)}${x.won}"><span class="ic">💴</span>`+
+      `<span class="pl">${x.yen}</span><span class="tp">${Math.round(fxRate.v).toLocaleString()}${x.won}</span>`+
       (diff>0?`<span class="up">▲${diff}</span>`:diff<0?`<span class="down">▼${-diff}</span>`:'')+`</span>`;}
-  if(wxData&&wxData.at){const t=new Date(wxData.at);
-    html+=`<span class="wxtime" id="wxtime">${pad(t.getHours())}:${pad(t.getMinutes())} 기준</span>`;}
+  if(wxData&&wxData.at){const at=new Date(wxData.at);
+    html+=`<span class="wxtime" id="wxtime">${pad(at.getHours())}:${pad(at.getMinutes())} ${x.at}</span>`;}
   el.innerHTML=html;}
 function applyForecast(){
-  fc={};const p=wxData&&wxData.places.find(x=>x.id===FC_ID);
+  fc={};const p=wxData&&wxData.places.find(x=>x.id===set.live);
   const tk=key(now.getFullYear(),now.getMonth(),now.getDate());
   if(p&&p.daily)p.daily.forEach(d=>{if(d.date>=tk)fc[d.date]=d;});
   if(fc[tk]&&p)fc[tk]={...fc[tk],code:p.code};
@@ -583,13 +686,14 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)thr
 // 앱을 열거나 돌아올 때마다 새로 받음 (1분 안에 받은 것만 재사용 — 빠르게 앱을 오갈 때 중복 요청 방지)
 const WX_TTL=60*1000;let wxBusy=false,wxRetry=null;
 async function loadWx(force){
-  const c=cached('cal_wx2');
+  let c=cached('cal_wx2');const pk=placeKey();
+  if(c&&c.pk!==pk)c=null; // 지역을 바꾸면 예전 지역의 값은 쓰지 않음
   if(!force&&c&&Date.now()-c.at<WX_TTL){wxData=c;drawTop();applyForecast();return;}
   if(wxBusy)return;wxBusy=true;
   if(c&&!wxData){wxData=c;drawTop();applyForecast();} // 받는 동안은 이전 값
   document.getElementById('weather').classList.add('loading');
   try{
-    const places=await Promise.all(PLACES.map(async p=>{
+    const got=await Promise.all(places().map(async p=>{
       const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}`+
         `&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`+
         `&forecast_days=7&timezone=${encodeURIComponent(p.tz)}`);
@@ -598,9 +702,10 @@ async function loadWx(force){
       let aq=null;
       if(p.id==='kr'){try{const a=await getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lon}&current=pm10,pm2_5&timezone=${encodeURIComponent(p.tz)}`);
         if(a.current&&a.current.pm10!=null)aq={pm10:a.current.pm10,pm25:a.current.pm2_5};}catch(e){}}
-      return {id:p.id,name:p.name,code:j.current.weather_code,day:j.current.is_day===1,temp:Math.round(j.current.temperature_2m),
+      return {id:p.id,code:j.current.weather_code,day:j.current.is_day===1,temp:Math.round(j.current.temperature_2m),
         max:daily[0].max,min:daily[0].min,daily,aq};}));
-    wxData={at:Date.now(),places};
+    if(pk!==placeKey()){wxBusy=false;return loadWx(true);} // 받는 사이에 지역이 바뀜
+    wxData={at:Date.now(),pk,places:got};
     try{localStorage.setItem('cal_wx2',JSON.stringify(wxData));}catch(e){}
   }catch(e){if(c)wxData=c;clearTimeout(wxRetry);wxRetry=setTimeout(()=>loadWx(true),60*1000);}
   wxBusy=false;document.getElementById('weather').classList.remove('loading');
@@ -624,7 +729,7 @@ async function loadFx(force){
 loadWx();setInterval(()=>loadWx(),5*60*1000);
 loadFx();setInterval(()=>loadFx(),30*60*1000);
 // 앱을 다시 열거나(백그라운드에서 돌아올 때) 인터넷이 다시 연결되면 오래된 값이면 바로 새로 받기
-function refreshIfStale(){loadWx();loadFx();}
+function refreshIfStale(){loadWx();loadFx();followGps();}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshIfStale();});
 window.addEventListener('pageshow',e=>{if(e.persisted)refreshIfStale();});
 window.addEventListener('online',()=>loadWx(true));
@@ -637,7 +742,7 @@ let memoKey=null;
 function openMemo(k){
   if(!memoModal.hidden)return;
   memoKey=k;const [y,m,d]=k.split('-').map(Number);
-  document.getElementById('memoTitle').textContent=`📝 ${m}월 ${d}일 (${WD[new Date(y,m-1,d).getDay()]}) 메모`;
+  document.getElementById('memoTitle').textContent=t().memoT(m,d,WD()[new Date(y,m-1,d).getDay()]);
   memoInput.value=memo[k]||'';document.getElementById('memoDel').style.visibility=memo[k]?'visible':'hidden';
   memoModal.hidden=false;setTimeout(()=>memoInput.focus(),30);
   // 폰의 뒤로가기가 앱을 끄지 않고 메모 창만 닫도록, 열 때 기록을 한 칸 쌓아 둠
@@ -656,15 +761,79 @@ document.getElementById('memoDel').onclick=()=>commitMemo('');
 document.getElementById('memoCancel').onclick=()=>closeMemo();
 memoModal.addEventListener('click',e=>{if(e.target===memoModal)closeMemo();});
 memoInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)commitMemo(memoInput.value);else if(e.key==='Escape')closeMemo();});
+// ── 설정 창. dr은 저장 전의 임시 값
+const setModal=$('setModal');let dr=null,setPushed=false;
+const opt=(v,x)=>`<option value="${v}">${x}</option>`;
+function fillDays(){ // 고른 달에 있는 날짜만
+  const m=+$('setBm').value,sel=$('setBd'),v=+sel.value,n=m?new Date(2028,m,0).getDate():0;
+  sel.innerHTML=opt(0,t().bd0)+Array.from({length:n},(_,i)=>opt(i+1,i+1+t().day)).join('');sel.value=v<=n?v:0;sel.disabled=!m;}
+function fillPlace(){
+  const x=t(),c=dr.live,o=oth(c),ops=k=>REG[k].cities.map(z=>opt(z[0],z[li()])).join('');
+  $('setLive').value=c;$('setCity').innerHTML=ops(c);$('setCity').value=dr[c].city;$('setOther').innerHTML=ops(o);$('setOther').value=dr[o].city;
+  const gus=REG[c].gus[dr[c].city];$('setGu').hidden=!gus;$('setGu').setAttribute('aria-label',x.gu0); // 구 목록이 있는 도시(서울·도쿄)만
+  $('setGu').innerHTML=opt('',x.gu0)+(gus||[]).map(g=>opt(g[0],g[li()])).join('');$('setGu').value=dr[c].gu;$('setAuto').checked=dr.auto;
+  $('otherT').textContent=x.otherT(x[o]);}
+function fillSet(){
+  const x=t();fillPlace();$('setGpsMsg').textContent='';
+  $('setBm').innerHTML=opt(0,x.bm0)+Array.from({length:12},(_,i)=>opt(i+1,x.mon(i+1))).join('');
+  $('setPay').innerHTML=opt(0,x.none)+Array.from({length:30},(_,i)=>opt(i+1,i+1+x.day)).join('')+opt(31,x.eom);
+  $('setLang').value=set.lang;$('setBase').value=dr.base;$('setBm').value=dr.bm;fillDays();$('setBd').value=dr.bd;$('setPay').value=dr.pay;$('setEarly').checked=dr.early;}
+function readSet(){const bd=+$('setBd').value;
+  Object.assign(dr,{base:$('setBase').value,bm:+$('setBm').value,bd,pay:+$('setPay').value,early:$('setEarly').checked});}
+function openSet(){
+  dr=JSON.parse(JSON.stringify(set));fillSet();setModal.hidden=false;setModal.querySelector('.sg').scrollTop=0;try{history.pushState({set:1},'');setPushed=true;}catch(e){}}
+function closeSet(fromBack){setModal.hidden=true;if(setPushed){setPushed=false;if(!fromBack)history.back();}}
+window.addEventListener('popstate',()=>{if(!setModal.hidden)closeSet(true);});
+$('setbtn').onclick=openSet;$('setCancel').onclick=()=>closeSet();
+setModal.addEventListener('click',e=>{if(e.target===setModal)closeSet();});
+setModal.addEventListener('keydown',e=>{if(e.key==='Escape')closeSet();e.stopPropagation();});
+$('setBm').onchange=fillDays;
+// 언어는 고르는 즉시 바뀜. 저장 전의 다른 값은 그대로 둠
+$('setLang').onchange=e=>{readSet();set.lang=dr.lang=e.target.value;storeSet();applyLang();tick();render();drawTop();showFxText();fillSet();};
+// 직접 고르면 현재 위치의 좌표와 자동 변경은 끔
+const manual=()=>{dr[dr.live].pos=null;dr.auto=false;$('setAuto').checked=false;};
+$('setLive').onchange=e=>{dr.live=e.target.value;dr.auto=false;fillPlace();};
+$('setCity').onchange=e=>{dr[dr.live]={city:e.target.value,gu:'',pos:null};dr.auto=false;fillPlace();};
+$('setGu').onchange=e=>{dr[dr.live].gu=e.target.value;manual();};
+$('setOther').onchange=e=>{dr[oth(dr.live)]={city:e.target.value,gu:'',pos:null};};
+$('setAuto').onchange=e=>{dr.auto=e.target.checked;if(dr.auto)$('setGps').click();};
+// 현재 위치: 약 1km 단위로 줄이고, 가장 가까운 도시(서울·도쿄는 구)를 찾음
+const km=(a,b,c,d)=>Math.hypot((a-c)*111,(b-d)*111*Math.cos(a*Math.PI/180));
+const nearest=(l,la,lo)=>l.map(z=>({z,d:km(la,lo,z[2],z[3])})).sort((a,b)=>a.d-b.d)[0];
+function locate(){return new Promise((ok,ng)=>{if(!navigator.geolocation)return ng('gNo');
+  navigator.geolocation.getCurrentPosition(p=>{
+    const la=+p.coords.latitude.toFixed(2),lo=+p.coords.longitude.toFixed(2);
+    const [c,n]=['kr','jp'].map(k=>[k,nearest(REG[k].cities,la,lo)]).sort((a,b)=>a[1].d-b[1].d)[0];
+    if(n.d>200)return ng('gFar');
+    const g=REG[c].gus[n.z[0]]&&nearest(REG[c].gus[n.z[0]],la,lo);
+    ok({c,place:{city:n.z[0],gu:g&&g.d<6?g.z[0]:'',pos:[la,lo]}});},()=>ng('gNo'),{timeout:10000,maximumAge:0});});}
+$('setGps').onclick=async()=>{const m=$('setGpsMsg'),d=dr;m.textContent=t().gWait;
+  try{const r=await locate();if(d!==dr)return;dr.live=r.c;dr[r.c]=r.place;fillPlace();const g=guOf(r.c,dr);m.textContent=t().gOk(cityOf(r.c,dr)[li()]+(g?' '+g[li()]:''));}
+  catch(e){if(d!==dr)return;dr.auto=false;$('setAuto').checked=false;m.textContent=t()[e]||t().gNo;}};
+// 자동 변경을 켠 사람만: 앱을 열거나 돌아올 때 위치가 바뀌었으면 지역을 바꿈
+async function followGps(){
+  if(!set.auto||!setModal.hidden)return;
+  try{const r=await locate(),o=set[r.c];if(!set.auto||!setModal.hidden||(set.live===r.c&&String(o.pos)===String(r.place.pos)))return;
+    set.live=r.c;set[r.c]=r.place;saveSet();}catch(e){}}
+function storeSet(){try{localStorage.setItem('cal_set2',JSON.stringify(set));}catch(e){}}
+function saveSet(){storeSet();applyLang();tick();render();drawTop();loadWx();}
+$('setSave').onclick=()=>{readSet();if(!dr.bd)dr.bm=0;
+  set=dr;closeSet();saveSet();showFxText();};
+followGps();
+// ── 앱 설치: 브라우저가 지원하면 버튼을 보여 줌. 이미 앱으로 열었으면 안내를 숨김
+let insEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();insEv=e;$('insBtn').hidden=false;});
+$('insBtn').onclick=async()=>{if(!insEv)return;insEv.prompt();await insEv.userChoice;insEv=null;$('insBtn').hidden=true;};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('install').hidden=true;
 // ── 명절 효과: 오늘이 명절·기념일이면 이모지가 20초 동안 내리고, 문구를 누르면 다시 재생
 const FX={
-  xmas:{e:['❄️','❄️','❅','🎄'],msg:d=>d>=24?'🎄 메리 크리스마스!':`🎄 크리스마스까지 D-${25-d}`},
-  newyear:{e:['🎆','✨','🎉','🎍'],msg:(d,m)=>m===11?'✨ 올해도 수고 많았어요!':'🎍 새해 복 많이 받으세요!'},
-  seol:{e:['🧧','🎍','✨'],msg:()=>'🧧 설날이에요! 새해 복 많이 받으세요'},
-  chuseok:{e:['🌕','🍂','🍁'],msg:()=>'🌕 풍성한 한가위 보내세요!'},
+  xmas:{e:['❄️','❄️','❅','🎄'],msg:d=>t().fx.x(d)},
+  newyear:{e:['🎆','✨','🎉','🎍'],msg:(d,m)=>m===11?t().fx.ye:t().fx.ny},
+  seol:{e:['🧧','🎍','✨'],msg:()=>t().fx.seol},
+  chuseok:{e:['🌕','🍂','🍁'],msg:()=>t().fx.chu},
   halloween:{e:['🎃','👻','🦇'],msg:()=>'🎃 Happy Halloween!'},
-  bday:{e:['🎉','🎈','🎂','✨'],msg:()=>'🎂 생일 축하해요!'},
-  sakura:{e:['🌸','🌸','💮'],msg:()=>'🌸 벚꽃 시즌이에요'},
+  bday:{e:['🎉','🎈','🎂','✨'],msg:()=>t().fx.b},
+  sakura:{e:['🌸','🌸','💮'],msg:()=>t().fx.sak},
 };
 function todayFx(){
   const q=new URLSearchParams(location.search).get('fx');if(q&&FX[q])return q; // 확인용: ?fx=xmas
@@ -687,10 +856,10 @@ function playFx(name){
     box.appendChild(s);}
   clearTimeout(fxTimer);
   fxTimer=setTimeout(()=>{box.style.transition='opacity 2s';box.style.opacity='0';setTimeout(()=>{box.innerHTML='';},2000);},20000);}
-(function initFx(){
-  const name=todayFx(),bn=document.getElementById('fxbanner');if(!name)return;
-  bn.textContent=FX[name].msg(now.getDate(),now.getMonth());bn.hidden=false;bn.style.cursor='pointer';
-  bn.title='눌러서 다시 보기';bn.onclick=()=>playFx(name);playFx(name);})();
+function showFxText(){
+  const name=todayFx(),bn=$('fxbanner');bn.hidden=!name;if(!name)return;
+  bn.textContent=FX[name].msg(now.getDate(),now.getMonth());bn.style.cursor='pointer';bn.title=t().replay;bn.onclick=()=>playFx(name);}
+showFxText();if(todayFx())playFx(todayFx());
 const modebtn=document.getElementById('modebtn');
 function updMode(){modebtn.textContent=document.body.classList.contains('dark')?'☀️':'🌙';}
 modebtn.onclick=()=>{document.body.classList.toggle('dark');updMode();saveTheme(document.body.classList.contains('dark'));};
