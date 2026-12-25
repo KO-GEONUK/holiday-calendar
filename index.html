@@ -2,6 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>
+// 예전 주소로 들어오면 새 주소로 보냄. 주소 끝에 ?old를 붙이면 예전 주소에 남은 메모를 볼 수 있음
+if(location.hostname==='ko-geonuk.github.io'&&location.search!=='?old')location.replace('https://kr-jp-calendar.pages.dev/');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>한일 달력</title>
 <meta name="theme-color" content="#eef0f4">
